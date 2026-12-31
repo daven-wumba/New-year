@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bonne Année 2027 — daven_wumba</title>
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Fond d'étoiles et neige dorée (Canvas global) -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- ================= PAGE 1 : MESSAGES ================= -->
+  <section id="page1" class="page active">
+    <div class="content-page1">
+      <h1 class="script-title">Bonne Année</h1>
+      <div class="year-sparkle">2027</div>
+
+      <!-- Carte en verre noir à bordure dorée -->
+      <div class="message-card">
+        <div class="message-text" id="messageText">
+          « Que cette nouvelle année 2027 illumine chacun de vos projets, réalise vos rêves les plus chers et vous apporte santé, succès et bonheur infini. »
+        </div>
+
+        <div class="card-controls">
+          <button class="nav-arrow" id="prevMsg" title="Message précédent">&#8592;</button>
+          <div class="dots" id="dotsContainer">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+          </div>
+          <button class="nav-arrow" id="nextMsg" title="Message suivant">&#8594;</button>
+        </div>
+      </div>
+
+      <button class="btn-gold" id="startBtn">
+        Lancer le compte à rebours
+      </button>
+    </div>
+
+    <!-- Silhouette de village d'hiver avec fenêtres dorées -->
+    <div class="village-wrapper" aria-hidden="true">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" class="village-svg">
+        <!-- Montagnes / collines de fond -->
+        <path d="M0,180 Q240,120 480,165 T960,150 T1440,175 L1440,220 L0,220 Z" fill="#0d0b05"/>
+        <!-- Maisons et chalets -->
+        <path d="M0,220 L0,160 L40,160 L40,140 L75,115 L110,140 L110,220 Z" fill="#050402"/>
+        <path d="M130,220 L130,150 L170,120 L210,150 L210,220 Z" fill="#050402"/>
+        <path d="M240,220 L240,175 L290,145 L340,175 L340,220 Z" fill="#050402"/>
+        <path d="M400,220 L400,155 L435,128 L470,155 L470,220 Z" fill="#050402"/>
+        <path d="M510,220 L510,168 L560,138 L610,168 L610,220 Z" fill="#050402"/>
+        <path d="M680,220 L680,148 L720,115 L760,148 L760,220 Z" fill="#050402"/>
+        <path d="M810,220 L810,165 L865,135 L920,165 L920,220 Z" fill="#050402"/>
+        <path d="M980,220 L980,152 L1020,122 L1060,152 L1060,220 Z" fill="#050402"/>
+        <path d="M1120,220 L1120,170 L1175,140 L1230,170 L1230,220 Z" fill="#050402"/>
+        <path d="M1280,220 L1280,145 L1330,110 L1380,145 L1380,220 Z" fill="#050402"/>
+        <!-- Sapins -->
+        <polygon points="370,220 385,165 400,220" fill="#050402"/>
+        <polygon points="640,220 658,155 676,220" fill="#050402"/>
+        <polygon points="945,220 962,162 979,220" fill="#050402"/>
+        <polygon points="1245,220 1262,158 1279,220" fill="#050402"/>
+        <!-- Fenêtres allumées jaune doré -->
+        <rect x="62" y="150" width="12" height="14" class="window"/>
+        <rect x="82" y="150" width="12" height="14" class="window delay-1"/>
+        <rect x="155" y="158" width="12" height="16" class="window delay-2"/>
+        <rect x="176" y="158" width="12" height="16" class="window"/>
+        <rect x="278" y="176" width="14" height="14" class="window delay-1"/>
+        <rect x="424" y="160" width="12" height="14" class="window delay-2"/>
+        <rect x="546" y="172" width="14" height="14" class="window"/>
+        <rect x="706" y="152" width="12" height="16" class="window delay-1"/>
+        <rect x="726" y="152" width="12" height="16" class="window delay-2"/>
+        <rect x="852" y="168" width="14" height="14" class="window"/>
+        <rect x="1008" y="156" width="12" height="15" class="window delay-1"/>
+        <rect x="1162" y="174" width="14" height="14" class="window delay-2"/>
+        <rect x="1312" y="150" width="14" height="16" class="window"/>
+        <rect x="1336" y="150" width="14" height="16" class="window delay-1"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 2 : COMPTE À REBOURS & FEUX D'ARTIFICE ================= -->
+  <section id="page2" class="page">
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Compte à rebours 1 -> 2 -> 3 -->
+    <div id="countdownOverlay" class="countdown-overlay">
+      <div class="shockwave"></div>
+      <span id="countdownNumber" class="countdown-number">1</span>
+    </div>
+
+    <!-- Révélation 2027 finale -->
+    <div id="revealContainer" class="reveal-container hidden">
+      <div class="final-subtitle">BONNE ET HEUREUSE ANNÉE</div>
+      <div class="final-year">2027</div>
+      <p class="tap-hint">Cliquez n'importe où sur le ciel pour lancer d'autres feux d'artifice</p>
+    </div>
+
+    <!-- Boutons d'action -->
+    <div id="page2Controls" class="page2-controls hidden">
+      <button class="btn-gold-outline" id="replayBtn">Rejouer</button>
+      <button class="btn-gold-outline" id="homeBtn">Accueil</button>
+    </div>
+  </section>
+
+  <!-- Footer fixe sur les 2 pages -->
+  <footer class="site-footer">
+    <span class="footer-badge">projet réalisé par <strong>daven_wumba</strong></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
